@@ -488,6 +488,13 @@ h2 {
   align-items: center;
 }
 
+/* Sembunyikan floating note khusus di layar HP/Mobile supaya tidak menabrak teks */
+@media (max-width: 768px) {
+  .floating-note {
+    display: none !important;
+  }
+}
+
 .note-number {
   font:
     700 1.2rem "Manrope",
@@ -1032,12 +1039,14 @@ html.light-mode .cert-issuer,
 }
 
 /* ==========================================================================
-   6. BLOG & KIND WORDS SECTION (CARD STATIS)
+   6. BLOG & KIND WORDS SECTION
    ========================================================================== */
 .blog-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 22px;
+  padding-left: 2rem; /* Jarak dari tepi kiri layar */
+  padding-right: 2rem; /* Jarak dari tepi kanan layar */
 }
 
 .blog-card {
@@ -1203,7 +1212,7 @@ html.light-mode .cert-issuer,
   margin: 3px 0 0;
 }
 
-/* Ikon media sosial */
+/* Ikon medsos */
 .social-links {
   display: flex;
   gap: 12px;
