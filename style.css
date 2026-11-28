@@ -659,7 +659,127 @@ h2 {
   border-radius: 999px;
   transition: width 1s ease;
 }
+/* =========================================================================
+  4.5. CERTIFICATES SECTION
+ ========================================================================== */
+/* Pembatas tipis antara Certificates dan Projects agar tidak menyatu */
+.cert-section {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 4rem;
+}
 
+/* Grid 3 kolom (pas untuk menampung 4-5 sertifikat nanti) */
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+/* Desain Kartu Sertifikat (lebih compact & tidak melar) */
+.cert-card {
+  max-width: 380px;
+  width: 100%;
+  background-color: #161816;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  overflow: hidden;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.cert-card:hover {
+  transform: translateY(-4px);
+  border-color: #8fa98f;
+}
+
+/* Bingkai Gambar Sertifikat */
+.cert-img-wrapper {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background-color: #222522;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.cert-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.cert-card:hover .cert-img {
+  transform: scale(1.03);
+}
+
+/* Bagian Teks di Bawah Gambar (lebih ringkas) */
+.cert-info {
+  padding: 1.1rem;
+}
+
+.cert-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  letter-spacing: 1.2px;
+  color: #8fa98f;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.cert-name {
+  font-size: 1.05rem;
+  color: #ffffff;
+  margin: 0 0 0.3rem 0;
+}
+
+.cert-issuer {
+  font-size: 0.8rem;
+  color: #9ca3af;
+  margin: 0;
+}
+
+/* Responsif untuk layar Tablet & HP */
+@media (max-width: 992px) {
+  .cert-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .cert-grid {
+    grid-template-columns: 1fr;
+  }
+  .cert-card {
+    max-width: 100%;
+  }
+}
+
+/* Desain Kartu Sertifikat (Tanpa border hijau, pakai bayangan) */
+.cert-card {
+  max-width: 380px;
+  width: 100%;
+  background-color: #161816;
+  border: 1px solid rgba(255, 255, 255, 0.08); /* Border abu-abu tipis bawaan */
+  border-radius: 12px;
+  overflow: hidden;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.cert-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5); /* Efek bayangan gelap di belakang kartu */
+  border-color: rgba(
+    255,
+    255,
+    255,
+    0.15
+  ); /* Border sedikit lebih tegas tapi tetap netral */
+}
 /* ==========================================================================
    5. PROJECTS SECTION
    ========================================================================== */
