@@ -1,16 +1,12 @@
-// ==========================================================================
-// 1. PENGATURAN EMAIL TUJUAN (GANTI ALAMAT GMAIL DI BARIS BAWAH INI)
-// ==========================================================================
+// 1. PENGATURAN EMAIL TUJUAN
 const GMAIL_TUJUAN = "zafirjaa83@gmail.com";
 
-// ==========================================================================
-// 2. THEME SWITCHER (LIGHT MODE & DARK MODE)
-// ==========================================================================
+// 2. THEME SWITCHER
 const themeToggle = document.getElementById("themeToggle");
 const themeIcon = themeToggle.querySelector(".theme-icon");
 const savedTheme = localStorage.getItem("raffa-theme");
 
-// Jika belum ada pilihan tersimpan, gunakan dark mode sebagai tampilan awal
+// Mode awal di dark
 if (savedTheme) {
   document.documentElement.dataset.theme = savedTheme;
 } else {
@@ -31,9 +27,7 @@ function updateThemeIcon() {
     document.documentElement.dataset.theme === "dark" ? "☀" : "☾";
 }
 
-// ==========================================================================
-// 3. NAVIGASI MOBILE (MENU HAMBURGER DI LAYAR HP)
-// ==========================================================================
+// 3. TOGGLE MENU NAVIGASI UNTUK MOBILE(hamburger menu)
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
@@ -49,9 +43,7 @@ navLinks.querySelectorAll("a").forEach((link) => {
   });
 });
 
-// ==========================================================================
-// 4. ANIMASI MUNCUL SAAT DI-SCROLL (REVEAL OBSERVER)
-// ==========================================================================
+// 4. SCROLL REVEAL ANIMATION UNTUK ELEMEN DENGAN KELAS "reveal"
 const revealObserver = new IntersectionObserver(
   (entries, observer) => {
     entries.forEach((entry) => {
@@ -68,9 +60,7 @@ document
   .querySelectorAll(".reveal")
   .forEach((element) => revealObserver.observe(element));
 
-// ==========================================================================
 // 5. INDIKATOR GARIS PROGRES SCROLL DI BAGIAN ATAS
-// ==========================================================================
 const progressBar = document.getElementById("scrollProgress");
 window.addEventListener(
   "scroll",
@@ -83,14 +73,12 @@ window.addEventListener(
   { passive: true },
 );
 
-// ==========================================================================
-// 6. FORMULIR GET IN TOUCH (LANGSUNG MEMBUKA GMAIL / EMAIL CLIENT)
-// ==========================================================================
+// CONTACT FORM HANDLER
 const contactForm = document.getElementById("contactForm");
 const formNote = document.getElementById("formNote");
 const displayEmail = document.getElementById("displayEmail");
 
-// Sinkronkan teks email di halaman dengan variabel GMAIL_TUJUAN di atas
+// Sinkronkan teks email di halaman
 if (displayEmail) {
   displayEmail.textContent = `${GMAIL_TUJUAN} ↗`;
   displayEmail.href = `mailto:${GMAIL_TUJUAN}`;
@@ -115,7 +103,7 @@ Isi Pesan:
 ${message}`,
   );
 
-  // Buka Gmail Web Compose di tab baru agar langsung siap kirim
+  // Buka Gmail Web Compose di new tab
   const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
     GMAIL_TUJUAN,
   )}&su=${subject}&body=${body}`;
@@ -125,7 +113,5 @@ ${message}`,
   window.open(gmailComposeUrl, "_blank", "noopener,noreferrer");
 });
 
-// ==========================================================================
-// 7. TAHUN OTOMATIS DI FOOTER
-// ==========================================================================
+// 7. year footer otomatis
 document.getElementById("year").textContent = new Date().getFullYear();
