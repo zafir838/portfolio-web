@@ -667,15 +667,10 @@ h2 {
   transition: width 1s ease;
 }
 /* =========================================================================
-  4.5. CERTIFICATES SECTION
+  5. CERTIFICATES SECTION
  ========================================================================== */
-/* Pembatas tipis antara Certificates dan Projects agar tidak menyatu */
-.cert-section {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  padding-bottom: 4rem;
-}
 
-/* Grid 3 kolom (pas untuk menampung 4-5 sertifikat nanti) */
+/* Grid 3 kolom (gasan nampung 4-5 sertifikat kena) */
 .cert-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -683,7 +678,6 @@ h2 {
   margin-top: 2rem;
 }
 
-/* Desain Kartu Sertifikat (Compact, Efek Bayangan, Mendukung Light & Dark Mode) */
 .cert-card {
   max-width: 380px;
   width: 100%;
@@ -700,16 +694,10 @@ h2 {
 
 .cert-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5); /* Efek bayangan gelap di belakang kartu */
-  border-color: rgba(
-    255,
-    255,
-    255,
-    0.15
-  ); /* Border sedikit lebih tegas tapi netral */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  border-color: rgba(255, 255, 255, 0.15);
 }
 
-/* Bingkai Gambar Sertifikat */
 .cert-img-wrapper {
   width: 100%;
   aspect-ratio: 16 / 10;
@@ -733,7 +721,6 @@ h2 {
   transform: scale(1.03);
 }
 
-/* Bagian Teks di Bawah Gambar */
 .cert-info {
   padding: 1.1rem;
 }
@@ -761,7 +748,7 @@ h2 {
   transition: color 0.3s ease;
 }
 
-/* --- OTOMATIS BERUBAH SAAT LIGHT MODE AKTIF --- */
+/* --- ini khusus light mode--- */
 body.light-mode .cert-card,
 html.light-mode .cert-card,
 [data-theme="light"] .cert-card {
@@ -796,24 +783,8 @@ html.light-mode .cert-issuer,
   color: #666666;
 }
 
-/* Responsif untuk layar Tablet & HP */
-@media (max-width: 992px) {
-  .cert-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 600px) {
-  .cert-grid {
-    grid-template-columns: 1fr;
-  }
-  .cert-card {
-    max-width: 100%;
-  }
-}
-
 /* ==========================================================================
-   5. PROJECTS SECTION
+6. PROJECTS SECTION
    ========================================================================== */
 .projects-heading {
   display: flex;
@@ -1039,7 +1010,7 @@ html.light-mode .cert-issuer,
 }
 
 /* ==========================================================================
-   6. BLOG & KIND WORDS SECTION
+   7. BLOG & KIND WORDS SECTION
    ========================================================================== */
 .blog-grid {
   display: grid;
@@ -1131,7 +1102,7 @@ html.light-mode .cert-issuer,
 }
 
 /* ==========================================================================
-   7. CONTACT SECTION (GET IN TOUCH)
+   8. CONTACT SECTION (GET IN TOUCH)
    ========================================================================== */
 .contact-section {
   padding-block: 100px 120px;
@@ -1270,7 +1241,7 @@ html.light-mode .cert-issuer,
 }
 
 /* ==========================================================================
-   8. FOOTER
+   9. FOOTER
    ========================================================================== */
 .footer {
   border-top: 1px solid var(--line);
@@ -1296,7 +1267,7 @@ html.light-mode .cert-issuer,
 }
 
 /* ==========================================================================
-   9. ANIMASI REVEAL & PENGATURAN RESPONSIF (TABLET & HP)
+   10. ANIMASI REVEAL & PENGATURAN RESPONSIF (TABLET & HP)
    ========================================================================== */
 .reveal {
   opacity: 0;
@@ -1490,5 +1461,21 @@ html.light-mode .cert-issuer,
   .footer-inner p {
     order: 3;
     width: 100%;
+  }
+}
+
+/* Responsive nya sertifikat page */
+@media (max-width: 992px) {
+  .cert-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .cert-grid {
+    grid-template-columns: 1fr;
+  }
+  .cert-card {
+    max-width: 100%;
   }
 }
