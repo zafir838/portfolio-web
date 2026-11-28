@@ -676,7 +676,7 @@ h2 {
   margin-top: 2rem;
 }
 
-/* Desain Kartu Sertifikat (lebih compact & tidak melar) */
+/* Desain Kartu Sertifikat (Compact, Efek Bayangan, Mendukung Light & Dark Mode) */
 .cert-card {
   max-width: 380px;
   width: 100%;
@@ -686,12 +686,20 @@ h2 {
   overflow: hidden;
   transition:
     transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background-color 0.3s ease,
     border-color 0.3s ease;
 }
 
 .cert-card:hover {
   transform: translateY(-4px);
-  border-color: #8fa98f;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5); /* Efek bayangan gelap di belakang kartu */
+  border-color: rgba(
+    255,
+    255,
+    255,
+    0.15
+  ); /* Border sedikit lebih tegas tapi netral */
 }
 
 /* Bingkai Gambar Sertifikat */
@@ -701,6 +709,9 @@ h2 {
   background-color: #222522;
   overflow: hidden;
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease;
 }
 
 .cert-img {
@@ -715,7 +726,7 @@ h2 {
   transform: scale(1.03);
 }
 
-/* Bagian Teks di Bawah Gambar (lebih ringkas) */
+/* Bagian Teks di Bawah Gambar */
 .cert-info {
   padding: 1.1rem;
 }
@@ -733,12 +744,49 @@ h2 {
   font-size: 1.05rem;
   color: #ffffff;
   margin: 0 0 0.3rem 0;
+  transition: color 0.3s ease;
 }
 
 .cert-issuer {
   font-size: 0.8rem;
   color: #9ca3af;
   margin: 0;
+  transition: color 0.3s ease;
+}
+
+/* --- OTOMATIS BERUBAH SAAT LIGHT MODE AKTIF --- */
+body.light-mode .cert-card,
+html.light-mode .cert-card,
+[data-theme="light"] .cert-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+body.light-mode .cert-card:hover,
+html.light-mode .cert-card:hover,
+[data-theme="light"] .cert-card:hover {
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  border-color: rgba(0, 0, 0, 0.15);
+}
+
+body.light-mode .cert-img-wrapper,
+html.light-mode .cert-img-wrapper,
+[data-theme="light"] .cert-img-wrapper {
+  background-color: #f0f2f0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+body.light-mode .cert-name,
+html.light-mode .cert-name,
+[data-theme="light"] .cert-name {
+  color: #1a1a1a;
+}
+
+body.light-mode .cert-issuer,
+html.light-mode .cert-issuer,
+[data-theme="light"] .cert-issuer {
+  color: #666666;
 }
 
 /* Responsif untuk layar Tablet & HP */
@@ -757,29 +805,6 @@ h2 {
   }
 }
 
-/* Desain Kartu Sertifikat (Tanpa border hijau, pakai bayangan) */
-.cert-card {
-  max-width: 380px;
-  width: 100%;
-  background-color: #161816;
-  border: 1px solid rgba(255, 255, 255, 0.08); /* Border abu-abu tipis bawaan */
-  border-radius: 12px;
-  overflow: hidden;
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
-.cert-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5); /* Efek bayangan gelap di belakang kartu */
-  border-color: rgba(
-    255,
-    255,
-    255,
-    0.15
-  ); /* Border sedikit lebih tegas tapi tetap netral */
-}
 /* ==========================================================================
    5. PROJECTS SECTION
    ========================================================================== */
