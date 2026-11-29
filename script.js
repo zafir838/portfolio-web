@@ -4,21 +4,31 @@ const GMAIL_TUJUAN = "zafirjaa83@gmail.com";
 // 2. Translate button ygy
 const langToggle = document.getElementById("langToggle");
 const langText = document.getElementById("langText");
-let currentLang = "id";
+let currentLang = "id"; // Default bahasa Indonesia
 
 langToggle.addEventListener("click", () => {
   currentLang = currentLang === "id" ? "en" : "id";
   langText.textContent = currentLang === "id" ? "EN" : "ID";
 
-  const translatableElements = document.querySelectorAll("[data-id][data-en]");
-
-  translatableElements.forEach((el) => {
+  // Ubah semua teks yang memiliki atribut data-id dan data-en
+  document.querySelectorAll("[data-id][data-en]").forEach((el) => {
     if (currentLang === "en") {
-      el.innerHTML = el.getAttribute("data-en");
+      el.textContent = el.getAttribute("data-en");
     } else {
-      el.innerHTML = el.getAttribute("data-id");
+      el.textContent = el.getAttribute("data-id");
     }
   });
+
+  // Untuk placeholder input form jika ada
+  document
+    .querySelectorAll("input[data-en], textarea[data-en]")
+    .forEach((el) => {
+      if (currentLang === "en") {
+        el.placeholder = el.getAttribute("data-en");
+      } else {
+        el.placeholder = el.getAttribute("data-id");
+      }
+    });
 });
 
 // 2. THEME SWITCHER
