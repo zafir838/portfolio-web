@@ -1,3 +1,14 @@
+// Page Loader Handler
+window.addEventListener("load", () => {
+  const loader = document.getElementById("pageLoader");
+  if (loader) {
+    // Beri sedikit jeda mulus (opsional, misal 300ms) agar transisinya natural
+    setTimeout(() => {
+      loader.classList.add("hidden");
+    }, 300);
+  }
+});
+
 // 1. PENGATURAN EMAIL TUJUAN
 const GMAIL_TUJUAN = "zafirjaa83@gmail.com";
 
