@@ -10,7 +10,7 @@ langToggle.addEventListener("click", () => {
   currentLang = currentLang === "id" ? "en" : "id";
   langText.textContent = currentLang === "id" ? "EN" : "ID";
 
-  // Ubah semua teks yang memiliki atribut data-id dan data-en
+  // Nah ini fitur translate nya dari atribut data-id dan data-en
   document.querySelectorAll("[data-id][data-en]").forEach((el) => {
     if (currentLang === "en") {
       el.textContent = el.getAttribute("data-en");
@@ -19,7 +19,7 @@ langToggle.addEventListener("click", () => {
     }
   });
 
-  // Untuk placeholder input form jika ada
+  // Buat placeholder input form kalo ada
   document
     .querySelectorAll("input[data-en], textarea[data-en]")
     .forEach((el) => {
@@ -31,7 +31,7 @@ langToggle.addEventListener("click", () => {
     });
 });
 
-// 2. THEME SWITCHER
+// 3. THEME SWITCHER
 const themeToggle = document.getElementById("themeToggle");
 const themeIcon = themeToggle.querySelector(".theme-icon");
 const savedTheme = localStorage.getItem("raffa-theme");
@@ -57,7 +57,7 @@ function updateThemeIcon() {
     document.documentElement.dataset.theme === "dark" ? "☀" : "☾";
 }
 
-// 3. TOGGLE MENU NAVIGASI UNTUK MOBILE(hamburger menu)
+// 4. TOGGLE MENU NAVIGASI UNTUK MOBILE(hamburger menu)
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
@@ -73,7 +73,7 @@ navLinks.querySelectorAll("a").forEach((link) => {
   });
 });
 
-// 4. SCROLL REVEAL ANIMATION UNTUK ELEMEN DENGAN KELAS "reveal"
+// 5. SCROLL REVEAL ANIMATION BUAT ELEMEN DENGAN KELAS "reveal"
 const revealObserver = new IntersectionObserver(
   (entries, observer) => {
     entries.forEach((entry) => {
@@ -90,7 +90,7 @@ document
   .querySelectorAll(".reveal")
   .forEach((element) => revealObserver.observe(element));
 
-// 5. INDIKATOR GARIS PROGRES SCROLL DI BAGIAN ATAS
+// 6. INDIKATOR GARIS PROGRES SCROLL DI ATAS BIAR KEREN
 const progressBar = document.getElementById("scrollProgress");
 window.addEventListener(
   "scroll",
