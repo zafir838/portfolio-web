@@ -60,7 +60,12 @@
           <a href="#contact">Contact</a>
         </div>
 
-        <!-- Tombol Pengubah Tema (Light / Dark Mode) -->
+        <!-- Tombol translate ygy -->
+        <button class="lang-toggle" id="langToggle" aria-label="Ganti Bahasa">
+          <span id="langText">EN</span>
+        </button>
+
+        <!-- Light mode ama dark mode -->
         <button
           class="theme-toggle"
           id="themeToggle"
@@ -84,13 +89,22 @@
             Hi, I'm<br /><span class="accent-text">Muhammad Raffa</span
             ><br />Nur Aditya.
           </h1>
-          <p class="hero-description">
+          <p
+            class="hero-description"
+            data-id="Saya sedang belajar dan berkembang di dunia digital. Saya tertarik membangun pengalaman web yang sederhana, menarik, dan bermanfaat."
+            data-en="I am currently learning and growing in the digital world. I am interested in building simple, engaging, and useful web experiences."
+          >
             Saya sedang belajar dan berkembang di dunia digital. Saya tertarik
             membangun pengalaman web yang sederhana, menarik, dan bermanfaat.
           </p>
 
           <div class="hero-actions">
-            <a class="button button-primary" href="#projects">
+            <a
+              class="button button-primary"
+              href="#projects"
+              data-id="Lihat Proyek"
+              data-en="View Projects"
+            >
               Lihat Proyek <span>↗</span>
             </a>
             <!-- Tombol Buka CV PDF di Tab Baru -->
@@ -99,10 +113,17 @@
               href="assets/CV-Muhammad-Raffa.pdf"
               target="_blank"
               rel="noopener noreferrer"
+              data-id="Lihat CV"
+              data-en="View CV"
             >
               Lihat CV <span>↗</span>
             </a>
-            <a class="text-link" href="#contact">
+            <a
+              class="text-link"
+              href="#contact"
+              data-id="Hubungi saya"
+              data-en="Contact me"
+            >
               Hubungi saya <span>→</span>
             </a>
           </div>
@@ -161,11 +182,18 @@
           </div>
 
           <div class="about-content reveal">
-            <p class="lead">
+            <p
+              class="lead"
+              data-id="Halo! Saya Raffa, seseorang yang sedang membangun perjalanan di dunia teknologi dan kreativitas digital."
+              data-en="Hello! I'm Raffa, someone building a journey in the world of technology and digital creativity."
+            >
               Halo! Saya Raffa, seseorang yang sedang membangun perjalanan di
               dunia teknologi dan kreativitas digital.
             </p>
-            <p>
+            <p
+              data-id="Saat ini saya fokus mempelajari dasar-dasar pengembangan web menggunakan HTML, CSS, dan JavaScript. Saya percaya kemampuan tumbuh melalui rasa ingin tahu, latihan, dan kemauan untuk terus mencoba."
+              data-en="Currently, I am focused on learning the fundamentals of web development using HTML, CSS, and JavaScript. I believe skills grow through curiosity, practice, and the willingness to keep trying."
+            >
               Saat ini saya fokus mempelajari dasar-dasar pengembangan web
               menggunakan HTML, CSS, dan JavaScript. Saya percaya kemampuan
               tumbuh melalui rasa ingin tahu, latihan, dan kemauan untuk terus
@@ -191,7 +219,11 @@
         <div class="section-heading centered reveal">
           <p class="eyebrow">02 / WHAT I'M LEARNING</p>
           <h2>Tools & <span class="accent-text">skills.</span></h2>
-          <p class="section-intro">
+          <p
+            class="section-intro"
+            data-id="Teknologi yang sedang saya pelajari dan gunakan untuk membangun sesuatu."
+            data-en="Technologies I am currently learning and using to build things."
+          >
             Teknologi yang sedang saya pelajari dan gunakan untuk membangun
             sesuatu.
           </p>
@@ -199,8 +231,16 @@
 
         <div class="skills-layout">
           <div class="skills-info reveal">
-            <h3>Dasar pengembangan web modern.</h3>
-            <p>
+            <h3
+              data-id="Dasar pengembangan web modern."
+              data-en="Modern web development fundamentals."
+            >
+              Dasar pengembangan web modern.
+            </h3>
+            <p
+              data-id="Menyusun struktur halaman web yang rapi dan semantik, mengatur tampilan, layout, responsivitas, animasi, serta menambahkan interaksi dan perilaku dinamis pada website."
+              data-en="Structuring clean and semantic web pages, managing appearance, layout, responsiveness, animations, as well as adding interactions and dynamic behavior to websites."
+            >
               Menyusun struktur halaman web yang rapi dan semantik, mengatur
               tampilan, layout, responsivitas, animasi, serta menambahkan
               interaksi dan perilaku dinamis pada website.
@@ -290,7 +330,13 @@
               <div class="cert-info">
                 <span class="cert-badge">01 — WEB FUNDAMENTAL</span>
                 <h3 class="cert-name">HTML Fundamental Certificate</h3>
-                <p class="cert-issuer">Diterbitkan oleh: CoddyTech • 2026</p>
+                <p
+                  class="cert-issuer"
+                  data-id="Diterbitkan oleh: CoddyTech • 2026"
+                  data-en="Issued by: CoddyTech • 2026"
+                >
+                  Diterbitkan oleh: CoddyTech • 2026
+                </p>
               </div>
             </div>
 
@@ -330,7 +376,7 @@
           </div>
 
           <div class="projects-grid">
-            <article class="project-card reveal">
+            <!-- <article class="project-card reveal">
               <div class="project-art art-one">
                 <span class="art-label">01 — TUGAS PORTFOLIO-WEBSITE</span>
                 <img
@@ -348,7 +394,7 @@
               <div class="project-tags">
                 <span>HTML</span><span>CSS</span><span>JavaScript</span>
               </div>
-            </article>
+            </article> -->
 
             <article class="project-card reveal">
               <div class="project-art art-two">
@@ -361,12 +407,21 @@
               </div>
               <div class="project-info">
                 <div>
-                  <h3>Scratch game</h3>
-                  <p>Proyek tugas game scratch uji kompetensi keahlian</p>
+                  <h3 data-id="Game Scratch" data-en="Scratch Game">
+                    Game Scratch
+                  </h3>
+                  <p
+                    data-id="Proyek tugas game scratch uji kompetensi keahlian"
+                    data-en="Competency exam Scratch game project assignment"
+                  >
+                    Proyek tugas game scratch uji kompetensi keahlian
+                  </p>
                   <a
                     href="https://scratch.mit.edu/projects/1443238706"
                     target="_blank"
                     class="scratch-link"
+                    data-id="Lihat proyek<span>↗</span>"
+                    data-en="View project<span>↗</span>"
                     >Lihat proyek<span>↗</span></a
                   >
                 </div>
@@ -384,7 +439,11 @@
         <div class="section-heading centered reveal">
           <p class="eyebrow">05 / NOTES & KIND WORDS</p>
           <h2>Blog & <span class="accent-text">Feedback.</span></h2>
-          <p class="section-intro">
+          <p
+            class="section-intro"
+            data-id="Catatan belajar serta masukan dan apresiasi dari guru maupun rekan belajar."
+            data-en="Study notes as well as feedback and appreciation from teachers and peers."
+          >
             Catatan belajar serta masukan dan apresiasi dari guru maupun rekan
             belajar.
           </p>
@@ -448,7 +507,10 @@
             <h2>
               Let's make<br /><span class="accent-text">something good.</span>
             </h2>
-            <p>
+            <p
+              data-id="Punya ide, pertanyaan, atau ingin memberikan masukan? Kirim pesan langsung melalui formulir ini."
+              data-en="Have an idea, question, or want to give feedback? Send a message directly through this form."
+            >
               Punya ide, pertanyaan, atau ingin memberikan masukan? Kirim pesan
               langsung melalui formulir ini.
             </p>
@@ -459,7 +521,10 @@
             >
               zafirjaa83@gmail.com ↗
             </a>
-            <small>
+            <small
+              data-id="Pesan dari form ini akan langsung membuka Gmail / aplikasi email dengan isi pesan siap kirim."
+              data-en="Messages from this form will directly open Gmail / your email app with the message ready to send."
+            >
               Pesan dari form ini akan langsung membuka Gmail / aplikasi email
               dengan isi pesan siap kirim.
             </small>
@@ -528,12 +593,12 @@
           </div>
 
           <form class="contact-form" id="contactForm">
-            <label for="name">Nama</label>
+            <label for="name" data-id="Nama" data-en="Name">Nama</label>
             <input
               id="name"
               name="name"
               type="text"
-              placeholder="Nama kamu"
+              placeholder="Your name"
               required
             />
 
@@ -542,23 +607,34 @@
               id="email"
               name="email"
               type="email"
-              placeholder="nama@gmail.com"
+              placeholder="name@gmail.com"
               required
             />
 
-            <label for="message">Pesan</label>
+            <label for="message" data-id="Pesan" data-en="Message">Pesan</label>
             <textarea
               id="message"
               name="message"
               rows="4"
-              placeholder="Ceritakan pesanmu..."
+              placeholder="Write your message..."
               required
             ></textarea>
 
-            <button class="button button-primary submit-button" type="submit">
+            <button
+              class="button button-primary submit-button"
+              type="submit"
+              data-id="Kirim ke Gmail <span>↗</span>"
+              data-en="Send to Gmail <span>↗</span>"
+            >
               Kirim ke Gmail <span>↗</span>
             </button>
-            <p class="form-note" id="formNote" aria-live="polite">
+            <p
+              class="form-note"
+              id="formNote"
+              aria-live="polite"
+              data-id="Alamat Gmail penerima terhubung ke zafirjaa83@gmail.com."
+              data-en="Recipient Gmail address is connected to zafirjaa83@gmail.com."
+            >
               Alamat Gmail penerima terhubung ke zafirjaa83@gmail.com.
             </p>
           </form>

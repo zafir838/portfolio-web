@@ -1,6 +1,26 @@
 // 1. PENGATURAN EMAIL TUJUAN
 const GMAIL_TUJUAN = "zafirjaa83@gmail.com";
 
+// 2. Translate button ygy
+const langToggle = document.getElementById("langToggle");
+const langText = document.getElementById("langText");
+let currentLang = "id";
+
+langToggle.addEventListener("click", () => {
+  currentLang = currentLang === "id" ? "en" : "id";
+  langText.textContent = currentLang === "id" ? "EN" : "ID";
+
+  const translatableElements = document.querySelectorAll("[data-id][data-en]");
+
+  translatableElements.forEach((el) => {
+    if (currentLang === "en") {
+      el.innerHTML = el.getAttribute("data-en");
+    } else {
+      el.innerHTML = el.getAttribute("data-id");
+    }
+  });
+});
+
 // 2. THEME SWITCHER
 const themeToggle = document.getElementById("themeToggle");
 const themeIcon = themeToggle.querySelector(".theme-icon");

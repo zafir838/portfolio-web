@@ -296,6 +296,28 @@ h2 {
   display: none;
 }
 
+.lang-toggle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  color: var(--text);
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.82rem;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.lang-toggle:hover {
+  border-color: var(--accent);
+  transform: scale(1.05);
+}
+
 .school-logo {
   height: 28px;
   width: auto;
@@ -1503,6 +1525,22 @@ html.light-mode .cert-issuer,
     flex-wrap: wrap;
   }
 
+  /* Responsive nya sertifikat page */
+  @media (max-width: 992px) {
+    .cert-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .cert-grid {
+      grid-template-columns: 1fr;
+    }
+    .cert-card {
+      max-width: 100%;
+    }
+  }
+
   .contact-panel {
     padding: 28px 20px;
   }
@@ -1514,21 +1552,5 @@ html.light-mode .cert-issuer,
   .footer-inner p {
     order: 3;
     width: 100%;
-  }
-}
-
-/* Responsive nya sertifikat page */
-@media (max-width: 992px) {
-  .cert-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 600px) {
-  .cert-grid {
-    grid-template-columns: 1fr;
-  }
-  .cert-card {
-    max-width: 100%;
   }
 }
