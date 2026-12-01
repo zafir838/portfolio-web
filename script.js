@@ -1,16 +1,12 @@
-// Page Loader Handler
+// 1. Page Loader Handler
 window.addEventListener("load", () => {
   const loader = document.getElementById("pageLoader");
   if (loader) {
-    // Beri sedikit jeda mulus (opsional, misal 300ms) agar transisinya natural
     setTimeout(() => {
       loader.classList.add("hidden");
     }, 300);
   }
 });
-
-// 1. PENGATURAN EMAIL TUJUAN
-const GMAIL_TUJUAN = "zafirjaa83@gmail.com";
 
 // 2. Translate button ygy
 const langToggle = document.getElementById("langToggle");
@@ -114,7 +110,11 @@ window.addEventListener(
   { passive: true },
 );
 
-// CONTACT FORM HANDLER
+// 6. CONTACT FORM HANDLER
+
+// PENGATURAN EMAIL TUJUAN
+const GMAIL_TUJUAN = "zafirjaa83@gmail.com";
+
 const contactForm = document.getElementById("contactForm");
 const formNote = document.getElementById("formNote");
 const displayEmail = document.getElementById("displayEmail");

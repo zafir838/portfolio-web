@@ -17,7 +17,6 @@
       rel="stylesheet"
     />
 
-    <!-- File CSS & JavaScript -->
     <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
   </head>
@@ -30,10 +29,11 @@
         <p>Loading portfolio...</p>
       </div>
     </div>
+
     <!-- Indikator Progres Scroll di Paling Atas -->
     <div class="scroll-progress" id="scrollProgress"></div>
 
-    <!-- 01. HEADER & NAVIGASI UTAMA -->
+    <!-- 01. HEADER NAVBAR-->
     <header class="site-header">
       <nav class="nav container" aria-label="Navigasi utama">
         <div class="brand-wrapper">
@@ -179,41 +179,143 @@
 
       <!-- 03. ABOUT SECTION -->
       <section class="section section-muted" id="about">
-        <div class="container section-grid">
-          <div class="section-heading reveal">
-            <p class="eyebrow">01 / ABOUT ME</p>
-            <h2>
-              Small steps,<br /><span class="accent-text">big curiosity.</span>
-            </h2>
+        <div class="container about-bento">
+          <!-- Baris Atas: Judul Kiri & Kartu Intro/Journey Kanan -->
+          <div class="about-top-row">
+            <div class="section-heading reveal">
+              <p class="eyebrow">01 / ABOUT ME</p>
+              <h2>
+                Small steps,<br /><span class="accent-text"
+                  >big curiosity.</span
+                >
+              </h2>
+            </div>
+
+            <div class="about-card about-intro-card reveal">
+              <span
+                class="card-eyebrow"
+                data-id="INTRO & PERJALANAN BELAJAR"
+                data-en="INTRO & LEARNING JOURNEY"
+                >INTRO & PERJALANAN BELAJAR</span
+              >
+              <p
+                class="lead"
+                data-id="Halo! Saya Raffa, seseorang yang sedang membangun perjalanan di
+                dunia teknologi dan kreativitas digital."
+                data-en="Hello! I'm Raffa, someone building a journey in the world of technology and digital creativity."
+              >
+                Halo! Saya Raffa, seseorang yang sedang membangun perjalanan di
+                dunia teknologi dan kreativitas digital.
+              </p>
+              <p
+                data-id="Saat ini saya fokus mempelajari dasar-dasar pengembangan web menggunakan HTML, CSS, dan JavaScript. Saya percaya kemampuan tumbuh melalui rasa ingin tahu, latihan, dan kemauan untuk terus mencoba."
+                data-en="Currently, I am focused on learning the fundamentals of web development using HTML, CSS, and JavaScript. I believe skills grow through curiosity, practice, and the willingness to keep trying.."
+              >
+                Saat ini saya fokus mempelajari dasar-dasar pengembangan web
+                menggunakan HTML, CSS, dan JavaScript. Saya percaya kemampuan
+                tumbuh melalui rasa ingin tahu, latihan, dan kemauan untuk terus
+                mencoba.
+              </p>
+            </div>
           </div>
 
-          <div class="about-content reveal">
-            <p
-              class="lead"
-              data-id="Halo! Saya Raffa, seseorang yang sedang membangun perjalanan di dunia teknologi dan kreativitas digital."
-              data-en="Hello! I'm Raffa, someone building a journey in the world of technology and digital creativity."
-            >
-              Halo! Saya Raffa, seseorang yang sedang membangun perjalanan di
-              dunia teknologi dan kreativitas digital.
-            </p>
-            <p
-              data-id="Saat ini saya fokus mempelajari dasar-dasar pengembangan web menggunakan HTML, CSS, dan JavaScript. Saya percaya kemampuan tumbuh melalui rasa ingin tahu, latihan, dan kemauan untuk terus mencoba."
-              data-en="Currently, I am focused on learning the fundamentals of web development using HTML, CSS, and JavaScript. I believe skills grow through curiosity, practice, and the willingness to keep trying."
-            >
-              Saat ini saya fokus mempelajari dasar-dasar pengembangan web
-              menggunakan HTML, CSS, dan JavaScript. Saya percaya kemampuan
-              tumbuh melalui rasa ingin tahu, latihan, dan kemauan untuk terus
-              mencoba.
-            </p>
+          <!-- Garis Pemisah Tipis -->
+          <div class="about-divider reveal"></div>
 
-            <div class="about-facts">
-              <div>
-                <span class="fact-label">FOCUS</span>
-                <strong>UI/UX Design</strong>
+          <!-- Baris Bawah: 3 Kartu Mini Bento -->
+          <div class="about-bottom-grid">
+            <!-- Kartu 1: Education (Logo Sekolah) -->
+            <div class="about-card about-mini-card reveal education-card">
+              <span
+                class="card-eyebrow"
+                data-id="PENDIDIKAN"
+                data-en="EDUCATION"
+                >PENDIDIKAN</span
+              >
+              <div class="edu-content">
+                <div class="school-logo-wrapper">
+                  <img
+                    src="assets/logosekolah.png"
+                    alt="Logo SMKN 2 Banjarmasin"
+                    class="edu-school-logo"
+                  />
+                </div>
+                <div>
+                  <strong>SMKN 2 Banjarmasin</strong>
+                  <span
+                    data-id="Pengembangan Perangkat Lunak & Gim (PPLG)"
+                    data-en="Software & Game Development (PPLG)"
+                    >Pengembangan Perangkat Lunak & Gim (PPLG)</span
+                  >
+                </div>
               </div>
-              <div>
-                <span class="fact-label">CURRENTLY</span>
-                <strong>Learning & Building</strong>
+            </div>
+
+            <!-- Kartu 2: Focus & Interest -->
+            <div class="about-card about-mini-card reveal">
+              <span
+                class="card-eyebrow"
+                data-id="FOKUS & MINAT"
+                data-en="FOCUS & INTEREST"
+                >FOKUS & MINAT</span
+              >
+              <div class="mini-item">
+                <div class="mini-icon svg-icon-box">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                  </svg>
+                </div>
+                <div>
+                  <strong>Frontend Developer & UI/UX Design</strong>
+                  <span
+                    data-id="Membangun proyek mandiri & antarmuka responsif"
+                    data-en="Building independent projects & responsive interfaces"
+                    >Membangun proyek mandiri & antarmuka responsif</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- Kartu 3: Region & Status -->
+            <div class="about-card about-mini-card reveal">
+              <span
+                class="card-eyebrow"
+                data-id="DOMISILI & STATUS"
+                data-en="REGION & STATUS"
+                >DOMISILI & STATUS</span
+              >
+              <div class="mini-item">
+                <div class="mini-icon svg-icon-box">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"
+                    ></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </div>
+                <div>
+                  <strong>Banjarmasin, Kalimantan Selatan</strong>
+                  <span
+                    data-id="Aktif belajar sejak 2026 • Always Learning"
+                    data-en="Actively studying since 2026 • Always Learning"
+                    >Aktif belajar sejak 2026 • Always Learning</span
+                  >
+                </div>
               </div>
             </div>
           </div>
@@ -251,15 +353,16 @@
               tampilan, layout, responsivitas, animasi, serta menambahkan
               interaksi dan perilaku dinamis pada website.
             </p>
+            <h3>Soft Skills.</h3>
             <div class="skills-badges">
-              <span>HTML5</span>
-              <span>CSS3</span>
-              <span>JavaScript</span>
-              <span>Git & GitHub</span>
+              <span>Communication</span>
+              <span>Team Work</span>
+              <span>Problem Solving</span>
             </div>
           </div>
 
           <div class="skills-bars reveal">
+            <h3 style="font-size: 20px">Hard Skills.</h3>
             <!-- Level: Exploring | Learning | Beginner -->
             <!-- HTML 68% -->
             <div class="skill-bar-item">
@@ -304,13 +407,24 @@
                 <div class="progress-fill" style="--target-width: 58%"></div>
               </div>
             </div>
+
+            <!-- Figma 8% -->
+            <div class="skill-bar-item">
+              <div class="skill-bar-header">
+                <span class="skill-name">Figma — Canvas & Design</span>
+                <span class="skill-percent">Exploring</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="--target-width: 8%"></div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       <!-- 05. CERTIFICATES -->
       <section id="certificates" class="section section-muted cert-section">
-        <div class="container">
+        <div class="container reveal">
           <!-- Header Section -->
           <div class="section-header">
             <p
@@ -510,15 +624,25 @@
 
           <article class="blog-card reveal">
             <div class="blog-stars" aria-label="Apresiasi">★★★★★</div>
-            <p class="blog-quote">
-              "Tampilan tema gelapnya nyaman di mata dan navigasinya simpel.
-              Semangat terus membangun proyek-proyek baru di jurusan PPLG!"
+            <p
+              class="blog-quote"
+              data-id="Desain card untuk fotonya udah bagus dan modern.Tombol navigasinya pun tertata rapi dan teratur serta saya suka pemilihan color palette  nya, mulai dari warna primary, secondary, dan accent nya itu udah pas dimata"
+              data-en="The card design for the photo is good and modern. The navigation buttons are also neatly and orderly arranged and I like the color palette selection, starting from the primary, secondary, and accent colors, it's all right for the eyes."
+            >
+              Desain card untuk fotonya udah bagus dan modern.Tombol navigasinya
+              pun tertata rapi dan teratur serta saya suka pemilihan color
+              palette nya, mulai dari warna primary, secondary, dan accent nya
+              itu udah pas dimata
             </p>
             <div class="blog-author">
-              <div class="author-avatar">RK</div>
+              <div class="author-avatar">MA</div>
               <div>
-                <strong>Rekan Kelas PPLG</strong>
-                <span>Teman Belajar</span>
+                <strong>Muhammad Afriza Nugraha</strong>
+                <span
+                  data-id="Teman/Rekan Belajar"
+                  data-en="Friends/Study Partners"
+                  >Teman/Rekan Belajar</span
+                >
               </div>
             </div>
           </article>

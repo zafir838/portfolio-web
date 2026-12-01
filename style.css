@@ -573,49 +573,170 @@ h2 {
 /* ==========================================================================
    3. ABOUT SECTION
    ========================================================================== */
-.section-grid {
+.about-bento {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.about-top-row {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: 100px;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 48px;
+  align-items: center;
 }
 
-.about-content {
-  max-width: 550px;
+.about-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 28px 32px;
+  box-shadow: var(--shadow);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease;
 }
 
-.about-content p {
-  color: var(--muted);
+.about-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
 }
 
-.about-content .lead {
+.card-eyebrow {
+  display: inline-block;
+  color: var(--accent);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.about-intro-card .lead {
   color: var(--text);
   font:
-    600 1.35rem/1.55 "Manrope",
+    600 1.22rem/1.55 "Manrope",
     sans-serif;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.4px;
+  margin-bottom: 12px;
 }
 
-.about-facts {
-  display: flex;
-  gap: 65px;
-  border-top: 1px solid var(--line);
-  margin-top: 35px;
-  padding-top: 22px;
-}
-
-.about-facts div {
-  display: grid;
-  gap: 5px;
-}
-
-.fact-label {
+.about-intro-card p:last-child {
   color: var(--muted);
-  font-size: 0.62rem;
-  letter-spacing: 1.4px;
+  font-size: 0.94rem;
+  margin-bottom: 0;
 }
 
-.about-facts strong {
-  font-size: 0.85rem;
+.about-divider {
+  width: 100%;
+  height: 1px;
+  background: var(--line);
+}
+
+.about-bottom-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.about-mini-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px 26px;
+}
+
+.mini-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: auto;
+}
+
+.school-logo-wrapper {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.edu-school-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.edu-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: auto;
+}
+
+.svg-icon-box {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.svg-icon-box svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.about-mini-card strong {
+  display: block;
+  font:
+    700 0.98rem/1.35 "Manrope",
+    sans-serif;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.about-mini-card span {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.about-mini-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 24px 26px;
+  gap: 16px;
+}
+
+.mini-item,
+.edu-content {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 0;
+}
+
+/* Buat responsif Tablet ama HP */
+@media (max-width: 900px) {
+  .about-top-row,
+  .about-bottom-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
 }
 
 /* ==========================================================================
