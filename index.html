@@ -62,7 +62,7 @@
           class="lang-toggle"
           id="langToggle"
           aria-label="Ganti Bahasa"
-          title="Ganti bahasa"
+          title="Change Language"
         >
           <span id="langText">EN</span>
         </button>
@@ -72,7 +72,7 @@
           class="theme-toggle"
           id="themeToggle"
           aria-label="Ganti tema"
-          title="Ganti tema"
+          title="Change Theme"
         >
           <span class="theme-icon">☾</span>
         </button>
@@ -180,7 +180,6 @@
       <!-- 03. ABOUT SECTION -->
       <section class="section section-muted" id="about">
         <div class="container about-bento">
-          <!-- Baris Atas: Judul Kiri & Kartu Intro/Journey Kanan -->
           <div class="about-top-row">
             <div class="section-heading reveal">
               <p class="eyebrow">01 / ABOUT ME</p>
@@ -355,6 +354,8 @@
             </p>
             <h3>Soft Skills.</h3>
             <div class="skills-badges">
+              <span>Creativity</span>
+              <span>Modification</span>
               <span>Communication</span>
               <span>Team Work</span>
               <span>Problem Solving</span>
@@ -465,7 +466,7 @@
                 <a
                   href="assets/Certificate/CoddyTechHtmlFundamental.pdf"
                   target="_blank"
-                  class="scratch-link"
+                  class="btn-animation"
                   ><span data-id="Lihat sertifikat" data-en="View certificate"
                     >Lihat sertifikat</span
                   ><span>↗</span></a
@@ -508,68 +509,313 @@
       <!-- 06. PROJECTS SECTION -->
       <section class="section section-default" id="projects">
         <div class="container">
+          <!-- Heading & Keterangan -->
           <div class="projects-heading reveal">
             <div class="section-heading">
               <p class="eyebrow">04 / SELECTED WORK</p>
               <h2>Things I've <span class="accent-text">built.</span></h2>
             </div>
+            <p
+              class="projects-note"
+              data-id="Kumpulan proyek web, game, dan karya kreatif yang telah saya kembangkan selama belajar."
+              data-en="A collection of web projects, games, and creative works I've developed while learning."
+              data-en="A collection of web projects, games, and creative works I've developed while learning."
+            >
+              Kumpulan proyek web, game, dan karya kreatif yang telah saya
+              kembangkan selama belajar.
+            </p>
           </div>
 
-          <div class="projects-grid">
-            <!-- <article class="project-card reveal">
-              <div class="project-art art-one">
-                <span class="art-label">01 — TUGAS PORTFOLIO-WEBSITE</span>
+          <!-- Fitur Search dan Filter Kategori -->
+          <div class="projects-controls reveal">
+            <div class="search-box">
+              <svg
+                class="search-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="text"
+                id="projectSearch"
+                placeholder="Cari proyek..."
+                data-id="Cari proyek..."
+                data-en="Search projects..."
+              />
+            </div>
+
+            <div class="filter-buttons" id="filterButtons">
+              <button
+                class="filter-btn active"
+                data-filter="all"
+                data-id="Semua"
+                data-en="All"
+              >
+                Semua
+              </button>
+              <button
+                class="filter-btn"
+                data-filter="game"
+                data-id="Game"
+                data-en="Game"
+              >
+                Game
+              </button>
+              <button
+                class="filter-btn"
+                data-filter="UI/UX"
+                data-id="UI/UX"
+                data-en="UI/UX"
+              >
+                UI/UX
+              </button>
+              <button
+                class="filter-btn"
+                data-filter="website"
+                data-id="Website"
+                data-en="Website"
+              >
+                Website
+              </button>
+            </div>
+          </div>
+
+          <!-- Grid Kartu Project-->
+          <div class="projects-grid" id="projectsGrid">
+            <!-- 1. CARD PERTAMA: Game Balon Pop (Menggunakan Gambar Preview & Tombol Play) -->
+            <article
+              class="project-card reveal"
+              data-category="game"
+              data-title="game scratch balon pop balloon"
+            >
+              <div class="project-art art-two">
+                <span
+                  class="project-status-badge"
+                  data-id="Selesai"
+                  data-en="Completed"
+                  >Selesai</span
+                >
                 <img
-                  src="assets/Portfolioweb.png"
-                  alt="Preview Proyek 1"
+                  src="assets/ProjectThumbnail/ThumbnailBalonPop.png"
+                  alt="Balon Pop Preview"
                   class="project-img"
                 />
               </div>
-              <div class="project-info">
-                <div>
-                  <h3>Portfolio website</h3>
-                  <p>Tugas website uji kompetensi keahlian.</p>
+              <div class="project-info-wrapper">
+                <div class="project-info">
+                  <div>
+                    <h3>Balon Pop</h3>
+                    <p
+                      data-id="Proyek game interaktif memecahkan balon dengan animasi menarik."
+                      data-en="Interactive balloon popping game project with engaging animations."
+                    >
+                      Proyek game edukasi interaktif memecahkan balon dengan
+                      animasi menarik.
+                    </p>
+                  </div>
                 </div>
-              </div>
-              <div class="project-tags">
-                <span>HTML</span><span>CSS</span><span>JavaScript</span>
-              </div>
-            </article> -->
+                <div class="project-tags">
+                  <span>Scratch</span><span>Game</span>
+                </div>
 
-            <article class="project-card reveal">
-              <div class="project-art art-two">
-                <span class="art-label">02 — SCRATCH</span>
-                <iframe
-                  src="assets/Game/Balon pop.html"
-                  class="project-iframe"
-                  title="Scratch Game"
-                ></iframe>
-              </div>
-              <div class="project-info">
-                <div>
-                  <h3 data-id="Game Scratch" data-en="Scratch Game">
-                    Game Scratch
-                  </h3>
-                  <p
-                    data-id="Proyek tugas game scratch uji kompetensi keahlian"
-                    data-en="Competency exam Scratch game project assignment"
-                  >
-                    Proyek tugas game scratch uji kompetensi keahlian
-                  </p>
+                <div class="project-card-actions">
+                  <button class="toggle-detail-btn" aria-expanded="false">
+                    <span
+                      class="btn-text-state btn-animation"
+                      data-id="Detail proyek +"
+                      data-en="Project details +"
+                      >Detail proyek +</span
+                    >
+                  </button>
                   <a
-                    href="https://scratch.mit.edu/projects/1443238706"
+                    href="assets/Game/Balon pop.html"
                     target="_blank"
-                    class="scratch-link"
-                    ><span data-id="Lihat proyek" data-en="View project"
-                      >Lihat proyek</span
-                    ><span>↗</span></a
+                    rel="noopener noreferrer"
+                    class="button button-primary play-game-btn"
                   >
+                    <span data-id="Mainkan" data-en="Play">Mainkan</span>
+                    <span>↗</span>
+                  </a>
                 </div>
-              </div>
-              <div class="project-tags">
-                <span>Scratch</span><span>Game</span>
+
+                <div class="project-detail-content">
+                  <p
+                    data-id="Balon Pop! adalah game edukasi berbasis Scratch bertemakan meletuskan balon untuk anak prasekolah untuk mengenalkan warna dasar dan melatih koordinasi tangan melalui mekanisme permainan yang adaptif."
+                    data-en="Balloon Pop! is an educational Scratch-based game themed around popping balloons for preschool children to introduce basic colors and train hand-eye coordination through adaptive gameplay mechanics."
+                  >
+                    Balon Pop! adalah game edukasi berbasis Scratch bertemakan
+                    meletuskan balon untuk anak prasekolah untuk mengenalkan
+                    warna dasar dan melatih koordinasi tangan melalui mekanisme
+                    permainan yang adaptif.
+                  </p>
+                </div>
               </div>
             </article>
+
+            <!-- 2. CARD KEDUA: Game Baru (Placeholder Game untuk Diisi Nanti) -->
+            <article
+              class="project-card reveal"
+              data-category="game"
+              data-title="game baru upcoming"
+            >
+              <div class="project-art art-one">
+                <span
+                  class="project-status-badge"
+                  data-id="Dalam proses"
+                  data-en="In Progress"
+                >
+                  Dalam proses
+                </span>
+                <img
+                  src="assets/ProjectThumbnail/ThumbMemoryMatch.png"
+                  alt="Memory Match Preview"
+                  class="project-img"
+                />
+                <div class="placeholder-art-content">
+                  <span class="placeholder-icon">🎮</span>
+                  <span class="placeholder-text">Slot Game Baru</span>
+                </div>
+              </div>
+              <div class="project-info-wrapper">
+                <div class="project-info">
+                  <div>
+                    <h3 data-id="Memory Match" data-en="Memory Match">
+                      Memory Match
+                    </h3>
+                    <p
+                      data-id="Proyek game yang menguji kemampuan mengingat pemain"
+                      data-en="A game project that tests players' memory skills"
+                    >
+                      Proyek game yang menguji kemampuan mengingat pemain
+                    </p>
+                  </div>
+                </div>
+                <div class="project-tags">
+                  <span>Scratch</span><span>Game</span><span>Development</span>
+                </div>
+
+                <div class="project-card-actions">
+                  <button class="toggle-detail-btn" aria-expanded="false">
+                    <span
+                      class="btn-text-state btn-animation"
+                      data-id="Detail proyek +"
+                      data-en="Project details +"
+                      >Detail proyek +</span
+                    >
+                  </button>
+                  <button
+                    class="button button-outline play-game-btn"
+                    disabled
+                    style="opacity: 0.5; cursor: not-allowed"
+                  >
+                    <span data-id="Segera hadir" data-en="Coming Soon"
+                      >Segera Hadir</span
+                    >
+                  </button>
+                </div>
+
+                <div class="project-detail-content">
+                  <p
+                    data-id="Memory Match adalah proyek game baru yang sedang dalam tahap pembuatan di Scratch, dirancang untuk melatih daya ingat pemain melalui mekanik mencocokkan kartu."
+                    data-en="Memory Match is a new game project currently in development on Scratch, designed to train players' memory through card-matching mechanics."
+                  >
+                    Memory Match adalah proyek game baru yang sedang dalam tahap
+                    pembuatan di Scratch, dirancang untuk melatih daya ingat
+                    pemain melalui mekanik mencocokkan kartu.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- 3. CARD KETIGA: UI/UX Bootcamp Final Project (Upcoming) -->
+            <article
+              class="project-card reveal"
+              data-category="ui/ux"
+              data-title="ui ux final project bootcamp"
+            >
+              <div class="project-art art-one">
+                <span
+                  class="project-status-badge"
+                  data-id="Segera"
+                  data-en="Upcoming"
+                  >Segera</span
+                >
+                <img
+                  src="assets/ProjectThumbnail/ThumbnailWireframe.jpg"
+                  alt="UI/UX Final Project Preview"
+                  class="project-img"
+                />
+              </div>
+              <div class="project-info-wrapper">
+                <div class="project-info">
+                  <div>
+                    <h3
+                      data-id="UI/UX Final Project"
+                      data-en="UI/UX Final Project"
+                    >
+                      UI/UX Final Project
+                    </h3>
+                    <p
+                      data-id="Proyek akhir UI/UX desain dari rangkaian pelatihan free bootcamp."
+                      data-en="Final UI/UX design project from the free bootcamp training series."
+                    >
+                      Proyek akhir UI/UX desain dari rangkaian pelatihan free
+                      bootcamp.
+                    </p>
+                  </div>
+                </div>
+                <div class="project-tags">
+                  <span>UI/UX</span><span>Figma</span><span>Bootcamp</span
+                  ><span>Upcoming</span>
+                </div>
+
+                <div class="project-card-actions">
+                  <button class="toggle-detail-btn" aria-expanded="false">
+                    <span
+                      class="btn-text-state btn-animation"
+                      data-id="Detail proyek +"
+                      data-en="Project details +"
+                      >Detail proyek +</span
+                    >
+                  </button>
+                  <button
+                    class="button button-outline play-game-btn"
+                    disabled
+                    style="opacity: 0.5; cursor: not-allowed"
+                  >
+                    <span data-id="Segera Hadir" data-en="Coming Soon"
+                      >Segera Hadir</span
+                    >
+                  </button>
+                </div>
+
+                <div class="project-detail-content">
+                  <p
+                    data-id="Proyek terakhir yang dikerjakan di hari terakhir pelatihan dalam program free bootcamp UI/UX. Berisi proses riset pengguna, perancangan wireframe, hingga pembuatan high-fidelity prototype menggunakan Figma."
+                    data-en="The final project completed on the last day of the free UI/UX bootcamp training program. It includes user research, wireframe design, and the creation of a high-fidelity prototype using Figma."
+                  >
+                    Proyek terakhir yang dikerjakan di hari terakhir pelatihan
+                    dalam program free bootcamp UI/UX. Berisi proses riset
+                    pengguna, perancangan wireframe, hingga pembuatan
+                    high-fidelity prototype menggunakan Figma.
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Pesan Jika Proyek Tidak Ditemukan -->
+          <div id="noResults" class="no-results" style="display: none">
+            <p
+              data-id="Tidak ada proyek yang sesuai dengan pencarian anda."
+              data-en="No projects found matching your search criteria."
+            >
+              Tidak ada proyek yang sesuai dengan pencarian anda.
+            </p>
           </div>
         </div>
       </section>
@@ -591,32 +837,53 @@
 
         <div class="blog-grid">
           <article class="blog-card reveal">
-            <div class="blog-stars" aria-label="Apresiasi">★★★★★</div>
-            <p class="blog-quote">
-              "Struktur kode HTML dan CSS-nya sudah rapi dan mudah dipahami.
+            <div class="blog-stars" aria-label="Apresiasi">★★★★</div>
+            <p
+              class="blog-quote"
+              data-id="Struktur kode HTML dan CSS-nya sudah rapi dan mudah dipahami. Terus kembangkan eksplorasi desain responsif dan dasar-dasar JavaScript-nya!"
+              data-en="The HTML and CSS code structure is already neat and easy to understand. Keep developing your exploration of responsive design and the basics of JavaScript!"
+            >
+              Struktur kode HTML dan CSS-nya sudah rapi dan mudah dipahami.
               Terus kembangkan eksplorasi desain responsif dan dasar-dasar
-              JavaScript-nya!"
+              JavaScript-nya!
             </p>
             <div class="blog-author">
               <div class="author-avatar">GP</div>
               <div>
-                <strong>Guru Produktif PPLG</strong>
-                <span>Pembimbing Kejuruan</span>
+                <strong
+                  data-id="Guru Produktif PPLG"
+                  data-en="Productive Teacher of PPLG"
+                  >Guru Produktif PPLG</strong
+                >
+                <span data-id="Pembimbing Kejuruan" data-en="Career Mentor"
+                  >Pembimbing Kejuruan</span
+                >
               </div>
             </div>
           </article>
 
           <article class="blog-card reveal">
-            <div class="blog-badge">CATATAN BELAJAR #01</div>
-            <p class="blog-quote">
-              "Belajar memahami bagaimana Flexbox dan CSS Grid bekerja membuat
-              penyusunan tata letak halaman web di HP dan laptop jadi jauh lebih
-              terkontrol."
+            <div
+              class="blog-badge"
+              data-id="CATATAN BELAJAR #01"
+              data-en="STUDY NOTE #01"
+            >
+              CATATAN BELAJAR #01
+            </div>
+            <p
+              class="blog-quote"
+              data-id="AI memang membantu mempercepat coding, tetapi posisikan AI sebagai rekan diskusi, bukan pengganti pemahaman. Kita tetap wajib menguasai logika dasar dan memodifikasi kodenya secara menyeluruh, bukan sekadar menerima mentah-mentah"
+              data-en="AI can certainly help speed up coding, but position it as a discussion partner, not a substitute for understanding. We still need to master basic logic and modify the code thoroughly, rather than simply accepting it at face value."
+            >
+              AI memang membantu mempercepat coding, tetapi posisikan AI sebagai
+              rekan diskusi, bukan pengganti pemahaman. Kita tetap wajib
+              menguasai logika dasar dan memodifikasi kodenya secara menyeluruh,
+              bukan sekadar menerima mentah-mentah.
             </p>
             <div class="blog-author">
               <div class="author-avatar">MR</div>
               <div>
-                <strong>Muhammad Raffa</strong>
+                <strong>Muhammad Raffa Nur Aditya</strong>
                 <span>14 November 2026</span>
               </div>
             </div>
@@ -626,13 +893,13 @@
             <div class="blog-stars" aria-label="Apresiasi">★★★★★</div>
             <p
               class="blog-quote"
-              data-id="Desain card untuk fotonya udah bagus dan modern.Tombol navigasinya pun tertata rapi dan teratur serta saya suka pemilihan color palette  nya, mulai dari warna primary, secondary, dan accent nya itu udah pas dimata"
+              data-id="Desain card untuk fotonya udah bagus dan modern. Tombol navigasinya pun tertata rapi dan teratur serta saya suka pemilihan color palette  nya, mulai dari warna primary, secondary, dan accent nya itu udah pas dimata"
               data-en="The card design for the photo is good and modern. The navigation buttons are also neatly and orderly arranged and I like the color palette selection, starting from the primary, secondary, and accent colors, it's all right for the eyes."
             >
-              Desain card untuk fotonya udah bagus dan modern.Tombol navigasinya
-              pun tertata rapi dan teratur serta saya suka pemilihan color
-              palette nya, mulai dari warna primary, secondary, dan accent nya
-              itu udah pas dimata
+              Desain card untuk fotonya udah bagus dan modern. Tombol
+              navigasinya pun tertata rapi dan teratur serta saya suka pemilihan
+              color palette nya, mulai dari warna primary, secondary, dan accent
+              nya itu udah pas dimata
             </p>
             <div class="blog-author">
               <div class="author-avatar">MA</div>
@@ -748,7 +1015,9 @@
               id="name"
               name="name"
               type="text"
-              placeholder="Your name"
+              placeholder="Nama anda"
+              data-id="Nama anda"
+              data-en="Your name"
               required
             />
 
@@ -757,7 +1026,9 @@
               id="email"
               name="email"
               type="email"
-              placeholder="name@gmail.com"
+              placeholder="nama@gmail.com"
+              data-id="nama@gmail.com"
+              data-en="name@gmail.com"
               required
             />
 
@@ -766,7 +1037,9 @@
               id="message"
               name="message"
               rows="4"
-              placeholder="Write your message..."
+              placeholder="Tulis pesan Anda..."
+              data-id="Tulis pesan Anda..."
+              data-en="Write your message..."
               required
             ></textarea>
 

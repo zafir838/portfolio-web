@@ -19,6 +19,13 @@ langToggle.addEventListener("click", () => {
 
   // Nah ini fitur translate nya dari atribut data-id dan data-en
   document.querySelectorAll("[data-id][data-en]").forEach((el) => {
+    if (
+      el.tagName.toLowerCase() === "input" ||
+      el.tagName.toLowerCase() === "textarea"
+    ) {
+      return;
+    }
+
     if (currentLang === "en") {
       el.textContent = el.getAttribute("data-en");
     } else {
@@ -154,5 +161,97 @@ ${message}`,
   window.open(gmailComposeUrl, "_blank", "noopener,noreferrer");
 });
 
-// 7. year footer otomatis
+// ==========================================================================
+// 8. INTERACTIVE PROJECTS FILTER, SEARCH, & ACCORDION DETAIL
+// ==========================================================================
+document.addEventListener("DOMContentLoaded", () => {
+  const searchInput = document.getElementById("projectSearch");
+  const filterButtons = document.querySelectorAll(".filter-btn");
+  const projectCards = document.querySelectorAll(".project-card");
+  const noResultsEl = document.getElementById("noResults");
+
+  let currentCategory = "all";
+  let searchQuery = "";
+
+  // Fungsi Filter & Search Utama
+  function filterAndSearchProjects() {
+    let visibleCount = 0;
+
+    projectCards.forEach((card) => {
+      const category = card.getAttribute("data-category");
+      const title = card.getAttribute("data-title") || "";
+      const description =
+        card.querySelector(".project-info p")?.textContent.toLowerCase() || "";
+
+      const matchesCategory =
+        currentCategory === "all" || category === currentCategory;
+      const matchesSearch =
+        title.includes(searchQuery) || description.includes(searchQuery);
+
+      if (matchesCategory && matchesSearch) {
+        card.style.display = "flex";
+        visibleCount++;
+      } else {
+        card.style.display = "none";
+      }
+    });
+
+    if (noResultsEl) {
+      noResultsEl.style.display = visibleCount === 0 ? "block" : "none";
+    }
+  }
+
+  // Event Listener untuk Tombol Filter Kategori
+  filterButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      filterButtons.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentCategory = btn.getAttribute("data-filter");
+      filterAndSearchProjects();
+    });
+  });
+
+  // Event Listener untuk Kolom Search
+  if (searchInput) {
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value.toLowerCase().trim();
+      filterAndSearchProjects();
+    });
+  }
+
+  // Event Listener untuk Toggle Detail Proyek (Accordion Buka-Tutup) dengan Support Multi-Bahasa
+  const detailButtons = document.querySelectorAll(".toggle-detail-btn");
+  detailButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const card = btn.closest(".project-card");
+      const detailContent = card.querySelector(".project-detail-content");
+      const textSpan = btn.querySelector(".btn-text-state");
+      const isExpanded = btn.getAttribute("aria-expanded") === "true";
+
+      // Toggle state
+      btn.setAttribute("aria-expanded", !isExpanded);
+      detailContent.classList.toggle("show");
+
+      // Mendapatkan bahasa aktif (id / en) dari script utama portfolio
+      const activeLang =
+        typeof currentLang !== "undefined" ? currentLang : "id";
+
+      if (!isExpanded) {
+        // Saat dibuka
+        textSpan.setAttribute("data-id", "Tutup detail -");
+        textSpan.setAttribute("data-en", "Close details -");
+        textSpan.textContent =
+          activeLang === "en" ? "Close details -" : "Tutup detail -";
+      } else {
+        // Saat ditutup
+        textSpan.setAttribute("data-id", "Detail proyek +");
+        textSpan.setAttribute("data-en", "Project details +");
+        textSpan.textContent =
+          activeLang === "en" ? "Project details +" : "Detail proyek +";
+      }
+    });
+  });
+});
+
+// 8. year footer otomatis
 document.getElementById("year").textContent = new Date().getFullYear();

@@ -269,25 +269,44 @@ h2 {
 
 .theme-toggle,
 .menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background-color: rgba(255, 255, 255, 0.05);
+  color: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 0;
+  flex-shrink: 0;
+  cursor: pointer;
+  position: relative;
+  z-index: 999; /* Supaya tidak ketutup menu mobile saat dipencet di HP */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
   border: 1px solid var(--line);
   color: var(--text);
   background: color-mix(in srgb, var(--surface) 85%, transparent);
   cursor: pointer;
 }
 
-.theme-toggle {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  font-size: 1.15rem;
-  display: grid;
-  place-items: center;
-  transition:
-    border-color 0.2s ease,
-    transform 0.2s ease;
+.theme-toggle:hover {
+  border-color: var(--accent);
+  transform: scale(1.05);
 }
 
-.theme-toggle:hover {
+.menu-toggle:hover {
   border-color: var(--accent);
   transform: scale(1.05);
 }
@@ -841,7 +860,6 @@ h2 {
   5. CERTIFICATES SECTION
  ========================================================================== */
 
-/* Grid 3 kolom (gasan nampung 4-5 sertifikat kena) */
 .cert-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -919,6 +937,38 @@ h2 {
   transition: color 0.3s ease;
 }
 
+.btn-animation {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  position: relative;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.btn-animation::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -2px;
+  left: 0;
+  background-color: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.btn-animation:hover {
+  transform: translateY(-2px);
+}
+
+.btn-animation:hover::after {
+  width: 100%;
+}
+
 /* --- ini khusus light mode--- */
 body.light-mode .cert-card,
 html.light-mode .cert-card,
@@ -957,280 +1007,304 @@ html.light-mode .cert-issuer,
 /* ==========================================================================
 6. PROJECTS SECTION
    ========================================================================== */
-.projects-heading {
+.projects-controls {
   display: flex;
   justify-content: space-between;
-  align-items: end;
-  gap: 40px;
-  margin-bottom: 48px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 36px;
 }
 
-.projects-note {
-  color: var(--muted);
-  max-width: 310px;
+.search-box {
+  position: relative;
+  flex: 1;
+  min-width: 240px;
+  max-width: 320px;
+}
+
+.search-box input {
+  width: 100%;
+  height: 44px;
+  padding: 0 16px 0 42px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  color: var(--text);
   font-size: 0.88rem;
-  margin-bottom: 5px;
+  outline: none;
+  transition: border-color 0.2s ease;
 }
 
+.search-box input:focus {
+  border-color: var(--accent);
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  color: var(--muted);
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  height: 40px;
+  padding: 0 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  color: var(--muted);
+  font-size: 0.85srem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.filter-btn.active {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+
+/* Perbaikan Tampilan Gambar Kartu Proyek agar tidak terpotong */
+.project-art img.project-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Mengubah dari cover ke contain supaya gambar tampil utuh */
+  background-color: var(
+    --surface-soft
+  ); /* Memberikan background jika rasionya berbeda */
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+/* Memperbaiki posisi label art agar tidak bertabrakan dengan teks */
+.project-art {
+  position: relative;
+  overflow: hidden;
+}
+.project-art img.project-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Diubah dari contain jadi cover supaya melebar full ke samping */
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.project-status-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  backdrop-filter: blur(8px);
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent);
+  border: 1px solid var(--line);
+  z-index: 5; /* Memastikan badge status di atas gambar */
+}
+
+/* Perbaikan Grid Proyek agar ukurannya pas (proporsional) */
 .projects-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
   gap: 24px;
 }
 
 .project-card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 12px;
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   transition:
     transform 0.25s ease,
-    box-shadow 0.25s ease;
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .project-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-5px);
   box-shadow: var(--shadow);
+  border-color: var(--accent);
 }
 
 .project-art {
-  height: 290px;
-  border-radius: 8px;
+  height: 220px;
+  border-radius: 10px;
   position: relative;
   overflow: hidden;
   display: grid;
   place-items: center;
+  border: 1px solid var(--line);
 }
 
-.art-one {
-  background: #dfe4d9;
-  color: #33402f;
-}
-
-.art-two {
-  background: #e8e4dc;
-  color: #3d4038;
-}
-
-:root[data-theme="dark"] .art-one {
-  background: #384236;
-  color: #e2eadb;
-}
-
-:root[data-theme="dark"] .art-two {
-  background: #414039;
-  color: #eee9dc;
-}
-
-.art-label {
+.project-status-badge {
   position: absolute;
-  left: 22px;
-  top: 18px;
-  font-size: 0.58rem;
-  letter-spacing: 1.5px;
-  background: #000;
+  top: 14px;
+  right: 14px;
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  backdrop-filter: blur(8px);
+  padding: 3px 10px;
   border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent);
+  border: 1px solid var(--line);
+  z-index: 2;
 }
 
-.art-caption {
-  position: absolute;
-  right: 22px;
-  bottom: 18px;
-  font:
-    italic 1rem "Manrope",
-    sans-serif;
-}
-
-.art-window {
-  width: 58%;
-  height: 65%;
-  background: #f8f8f3;
-  box-shadow: 0 20px 40px #20291e22;
-  transform: rotate(-4deg);
-}
-
-.window-bar {
-  height: 22px;
-  background: #e8e9e1;
+.project-info-wrapper {
+  padding: 14px 6px 6px;
   display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 0 9px;
-}
-
-.window-bar i {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #a6ae9e;
-}
-
-.window-content {
-  padding: 25px 20px;
-}
-
-.mock-line {
-  display: block;
-  height: 8px;
-  background: #a8b69e;
-  margin-bottom: 9px;
-}
-
-.mock-line.long {
-  width: 85%;
-  height: 14px;
-}
-
-.mock-line.short {
-  width: 55%;
-}
-
-.mock-blocks {
-  display: flex;
-  gap: 7px;
-  margin-top: 25px;
-}
-
-.mock-blocks i {
-  flex: 1;
-  height: 60px;
-  background: #e1e6dc;
-}
-
-.orbit-demo {
-  width: 175px;
-  height: 175px;
-  border: 1px solid #929b87;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  position: relative;
-}
-
-.orbit-circle {
-  position: absolute;
-  width: 125px;
-  height: 125px;
-  border: 1px dashed #929b87;
-  border-radius: 50%;
-}
-
-.orbit-core {
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: #c3cbb9;
-  font:
-    800 1.8rem "Manrope",
-    sans-serif;
-}
-
-.orbit-demo i {
-  position: absolute;
-  width: 12px;
-  height: 12px;
-  background: #68795e;
-  border-radius: 50%;
-  top: 15px;
-  right: 30px;
-}
-
-.project-info {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 20px 10px 10px;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .project-info h3 {
   font:
-    700 1.1rem "Manrope",
+    700 1.1rem/1.3 "Manrope",
     sans-serif;
   margin-bottom: 4px;
 }
 
 .project-info p {
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   margin: 0;
-}
-
-.project-arrow {
-  font-size: 1.3rem;
-  color: var(--accent);
-}
-
-/* Animasi khusus card 2*/
-.scratch-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 600;
-  color: var(--accent);
-  text-decoration: none;
-  position: relative;
-  transition:
-    transform 0.2s ease,
-    opacity 0.2s ease;
-}
-
-.scratch-link::after {
-  content: "";
-  position: absolute;
-  width: 0;
-  height: 2px;
-  bottom: -2px;
-  left: 0;
-  background-color: var(--accent);
-  transition: width 0.3s ease;
-}
-
-.scratch-link:hover {
-  transform: translateY(-2px);
-}
-
-.scratch-link:hover::after {
-  width: 100%;
 }
 
 .project-tags {
   display: flex;
-  gap: 8px;
-  padding: 0 10px 12px;
+  gap: 6px;
+  flex-wrap: wrap;
 }
 
 .project-tags span {
-  padding: 4px 9px;
+  padding: 3px 10px;
   border: 1px solid var(--line);
-  border-radius: 30px;
+  border-radius: 20px;
+  background: var(--surface-soft);
   color: var(--muted);
-  font-size: 0.62rem;
+  font-size: 0.65rem;
+  font-weight: 500;
 }
 
-.project-disclaimer {
-  color: var(--muted);
-  font-size: 0.72rem;
-  margin: 20px 0 0;
-}
-
-.project-art img.project-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  position: absolute;
-  inset: 0;
-  display: block;
-}
-
-.project-art iframe.project-iframe {
-  width: 100%;
-  height: 100%;
+/* Accordion Detail Proyek */
+.toggle-detail-btn {
+  background: none;
   border: none;
-  position: absolute;
-  inset: 0;
-  display: block;
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 4px 0;
+  text-align: left;
+  display: inline-flex;
+  align-items: center;
+  transition: opacity 0.2s ease;
+}
+
+.toggle-detail-btn:hover {
+  opacity: 0.8;
+}
+
+.project-detail-content {
+  max-height: 0;
+  overflow: hidden;
+  transition:
+    max-height 0.3s ease,
+    padding 0.3s ease;
+  font-size: 0.82rem;
+  color: var(--muted);
+  border-top: 1px solid transparent;
+}
+
+.project-detail-content.show {
+  max-height: 150px;
+  padding-top: 8px;
+  border-top-color: var(--line);
+}
+
+.project-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.play-game-btn {
+  min-height: 38px;
+  padding: 0 16px;
+  font-size: 0.82rem;
+  border-radius: 6px;
+}
+
+/* 1. Hapus border-top di sini supaya garis tidak double */
+.project-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto; /* Mendorong tombol ke bagian bawah wrapper secara konsisten */
+  padding-top: 8px;
+}
+
+/* 2. Garis pemisah cukup satu saja saat detail dibuka */
+.project-detail-content {
+  max-height: 0;
+  overflow: hidden;
+  transition:
+    max-height 0.35s ease,
+    padding 0.35s ease,
+    margin-top 0.35s ease;
+  font-size: 0.82rem;
+  color: var(--muted);
+  border-top: 1px solid transparent;
+}
+
+.project-detail-content.show {
+  max-height: 500px;
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top-color: var(--line);
+}
+.no-results {
+  text-align: center;
+  padding: 40px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+  .projects-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .search-box {
+    max-width: 100%;
+  }
 }
 
 /* ==========================================================================
