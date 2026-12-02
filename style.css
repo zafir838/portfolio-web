@@ -1,19 +1,5 @@
 /* ==========================================================================
-   DAFTAR ISI (URUT SESUAI STRUKTUR HTML DARI ATAS KE BAWAH)
-   0. Variabel Tema (:root) & Reset Dasar
-   1. Header & Navigasi Utama
-   2. Hero Section, Tombol CV & Kartu Foto Profil (thisme.jpeg)
-   3. About Section
-   4. Skills & Tools Section (Progress Bar)
-   5. Projects Section
-   6. Blog & Feedback Section
-   7. Contact Section
-   8. Footer
-   9. Animasi Reveal & Pengaturan Responsif (Tablet & HP)
-   ========================================================================== */
-
-/* ==========================================================================
-   0. VARIABEL TEMA (:root) & RESET DASAR
+   0. VARIABEL TEMA (:root) SAMA RESET DASAR
    ========================================================================== */
 :root {
   color-scheme: light;
@@ -96,6 +82,13 @@ h2 {
   margin-bottom: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+section {
+  scroll-margin-top: 80px;
+}
 .container {
   width: min(1120px, calc(100% - 48px));
   margin-inline: auto;
@@ -197,6 +190,59 @@ h2 {
   background: var(--accent);
 }
 
+/* =========================================================
+   Pages loader
+   ========================================================= */
+.page-loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--bg, #111311);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition:
+    opacity 0.4s ease,
+    visibility 0.4s ease;
+}
+
+.loader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  color: var(--text, #f2f4f2);
+  font-family: var(--font-body, sans-serif);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+/* Animasi Spinner hihuy*/
+.spinner {
+  width: 42px;
+  height: 42px;
+  border: 3px solid var(--border, rgba(255, 255, 255, 0.15));
+  border-top-color: var(--accent, #8fa98f);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.page-loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
 /* ==========================================================================
    1. HEADER & NAVIGASI UTAMA
    ========================================================================== */
@@ -288,7 +334,7 @@ h2 {
   flex-shrink: 0;
   cursor: pointer;
   position: relative;
-  z-index: 999; /* Supaya tidak ketutup menu mobile saat dipencet di HP */
+  z-index: 999;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   transition:
@@ -315,7 +361,7 @@ h2 {
   display: none;
 }
 
-/* CSS Khusus Tombol Translate (.lang-toggle) */
+/* Tombol Translate (.lang-toggle) */
 .lang-toggle {
   display: inline-flex;
   align-items: center;
@@ -336,7 +382,7 @@ h2 {
   flex-shrink: 0;
   cursor: pointer;
   position: relative;
-  z-index: 999; /* Supaya tidak ketutup menu mobile saat dipencet di HP */
+  z-index: 999;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   transition:
@@ -354,7 +400,6 @@ h2 {
   transform: scale(0.92);
 }
 
-/* Responsif untuk layar HP */
 @media (max-width: 480px) {
   .lang-toggle {
     width: 36px;
@@ -375,7 +420,7 @@ h2 {
 }
 
 /* ==========================================================================
-   2. HERO SECTION & KARTU FOTO PROFIL (THISME.JPEG)
+   2. HERO SECTION
    ========================================================================== */
 .hero {
   min-height: 690px;
@@ -557,7 +602,7 @@ h2 {
   align-items: center;
 }
 
-/* Sembunyikan floating note khusus di layar HP/Mobile supaya tidak menabrak teks */
+/* Nyembunyiin floating note khusus buat layar HP/Mobile biar ga nabrak */
 @media (max-width: 768px) {
   .floating-note {
     display: none !important;
@@ -749,7 +794,6 @@ h2 {
   margin-top: 0;
 }
 
-/* Buat responsif Tablet ama HP */
 @media (max-width: 900px) {
   .about-top-row,
   .about-bottom-grid {
@@ -759,7 +803,7 @@ h2 {
 }
 
 /* ==========================================================================
-   4. SKILLS & TOOLS SECTION (DENGAN PROGRESS BAR)
+   4. SKILLS & TOOLS SECTION
    ========================================================================== */
 .centered {
   text-align: center;
@@ -1080,20 +1124,16 @@ html.light-mode .cert-issuer,
   border-color: var(--accent);
 }
 
-/* Perbaikan Tampilan Gambar Kartu Proyek agar tidak terpotong */
 .project-art img.project-img {
   width: 100%;
   height: 100%;
-  object-fit: contain; /* Mengubah dari cover ke contain supaya gambar tampil utuh */
-  background-color: var(
-    --surface-soft
-  ); /* Memberikan background jika rasionya berbeda */
+  object-fit: contain;
+  background-color: var(--surface-soft);
   position: absolute;
   inset: 0;
   display: block;
 }
 
-/* Memperbaiki posisi label art agar tidak bertabrakan dengan teks */
 .project-art {
   position: relative;
   overflow: hidden;
@@ -1101,7 +1141,7 @@ html.light-mode .cert-issuer,
 .project-art img.project-img {
   width: 100%;
   height: 100%;
-  object-fit: cover; /* Diubah dari contain jadi cover supaya melebar full ke samping */
+  object-fit: cover;
   position: absolute;
   inset: 0;
   display: block;
@@ -1119,10 +1159,9 @@ html.light-mode .cert-issuer,
   font-weight: 700;
   color: var(--accent);
   border: 1px solid var(--line);
-  z-index: 5; /* Memastikan badge status di atas gambar */
+  z-index: 5;
 }
 
-/* Perbaikan Grid Proyek agar ukurannya pas (proporsional) */
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
@@ -1210,7 +1249,6 @@ html.light-mode .cert-issuer,
   font-weight: 500;
 }
 
-/* Accordion Detail Proyek */
 .toggle-detail-btn {
   background: none;
   border: none;
@@ -1261,17 +1299,15 @@ html.light-mode .cert-issuer,
   border-radius: 6px;
 }
 
-/* 1. Hapus border-top di sini supaya garis tidak double */
 .project-card-actions {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-top: auto; /* Mendorong tombol ke bagian bawah wrapper secara konsisten */
+  margin-top: auto;
   padding-top: 8px;
 }
 
-/* 2. Garis pemisah cukup satu saja saat detail dibuka */
 .project-detail-content {
   max-height: 0;
   overflow: hidden;
@@ -1314,8 +1350,8 @@ html.light-mode .cert-issuer,
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 22px;
-  padding-left: 2rem; /* Jarak dari tepi kiri layar */
-  padding-right: 2rem; /* Jarak dari tepi kanan layar */
+  padding-left: 2rem;
+  padding-right: 2rem;
 }
 
 .blog-card {
@@ -1776,57 +1812,4 @@ html.light-mode .cert-issuer,
     order: 3;
     width: 100%;
   }
-}
-
-/* =========================================================
-   Pages loader nih
-   ========================================================= */
-.page-loader {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background-color: var(--bg, #111311);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 9999;
-  transition:
-    opacity 0.4s ease,
-    visibility 0.4s ease;
-}
-
-.loader-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  color: var(--text, #f2f4f2);
-  font-family: var(--font-body, sans-serif);
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-}
-
-/* Animasi Spinner hihuy*/
-.spinner {
-  width: 42px;
-  height: 42px;
-  border: 3px solid var(--border, rgba(255, 255, 255, 0.15));
-  border-top-color: var(--accent, #8fa98f);
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.page-loader.hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
 }

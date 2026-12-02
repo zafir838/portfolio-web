@@ -71,7 +71,7 @@ function updateThemeIcon() {
     document.documentElement.dataset.theme === "dark" ? "☀" : "☾";
 }
 
-// 4. TOGGLE MENU NAVIGASI UNTUK MOBILE(hamburger menu)
+// 4. TOGGLE MENU NAVIGASI BUAT MOBILE(hamburger menu)
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
@@ -87,24 +87,7 @@ navLinks.querySelectorAll("a").forEach((link) => {
   });
 });
 
-// 5. SCROLL REVEAL ANIMATION BUAT ELEMEN DENGAN KELAS "reveal"
-const revealObserver = new IntersectionObserver(
-  (entries, observer) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.12 },
-);
-
-document
-  .querySelectorAll(".reveal")
-  .forEach((element) => revealObserver.observe(element));
-
-// 6. INDIKATOR GARIS PROGRES SCROLL DI ATAS BIAR KEREN
+// 5. INDIKATOR GARIS PROGRES SCROLL DI ATAS
 const progressBar = document.getElementById("scrollProgress");
 window.addEventListener(
   "scroll",
@@ -118,7 +101,6 @@ window.addEventListener(
 );
 
 // 6. CONTACT FORM HANDLER
-
 // PENGATURAN EMAIL TUJUAN
 const GMAIL_TUJUAN = "zafirjaa83@gmail.com";
 
@@ -161,9 +143,7 @@ ${message}`,
   window.open(gmailComposeUrl, "_blank", "noopener,noreferrer");
 });
 
-// ==========================================================================
-// 8. INTERACTIVE PROJECTS FILTER, SEARCH, & ACCORDION DETAIL
-// ==========================================================================
+// 7. INTERACTIVE PROJECTS FILTER, SEARCH, & ACCORDION DETAIL
 document.addEventListener("DOMContentLoaded", () => {
   const searchInput = document.getElementById("projectSearch");
   const filterButtons = document.querySelectorAll(".filter-btn");
@@ -219,7 +199,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Event Listener untuk Toggle Detail Proyek (Accordion Buka-Tutup) dengan Support Multi-Bahasa
+  // Event Listener untuk Toggle Detail Proyek (Accordion Buka-Tutup)
   const detailButtons = document.querySelectorAll(".toggle-detail-btn");
   detailButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -232,18 +212,17 @@ document.addEventListener("DOMContentLoaded", () => {
       btn.setAttribute("aria-expanded", !isExpanded);
       detailContent.classList.toggle("show");
 
-      // Mendapatkan bahasa aktif (id / en) dari script utama portfolio
       const activeLang =
         typeof currentLang !== "undefined" ? currentLang : "id";
 
       if (!isExpanded) {
-        // Saat dibuka
+        // Stage dibuka
         textSpan.setAttribute("data-id", "Tutup detail -");
         textSpan.setAttribute("data-en", "Close details -");
         textSpan.textContent =
           activeLang === "en" ? "Close details -" : "Tutup detail -";
       } else {
-        // Saat ditutup
+        // Stage ditutup
         textSpan.setAttribute("data-id", "Detail proyek +");
         textSpan.setAttribute("data-en", "Project details +");
         textSpan.textContent =
@@ -253,5 +232,22 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-// 8. year footer otomatis
+// 8. SCROLL REVEAL ANIMATION BUAT ELEMEN KELAS "reveal"
+const revealObserver = new IntersectionObserver(
+  (entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.12 },
+);
+
+document
+  .querySelectorAll(".reveal")
+  .forEach((element) => revealObserver.observe(element));
+
+// 9. year footer otomatis
 document.getElementById("year").textContent = new Date().getFullYear();
